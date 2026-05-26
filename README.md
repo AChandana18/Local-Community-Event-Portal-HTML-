@@ -1,10 +1,10 @@
 # Local Community Event Portal
 
-[![Repository](https://img.shields.io/badge/GitHub-Local--Community--Event--Portal-181717?style=flat&logo=github)](https://github.com/AChandana18/Local-Community-Event-Portal)
+[![Repository](https://img.shields.io/badge/GitHub-Local--Community--Event--Portal-181717?style=flat&logo=github)](https://github.com/AChandana18/Local-Community-Event-Portal-HTML-)
 
 A single-page community events website built with **HTML5**, **CSS**, and **JavaScript**. Browse local events, register online, find nearby activities with geolocation, and manage preferences in the browser.
 
-**Repository:** [github.com/AChandana18/Local-Community-Event-Portal](https://github.com/AChandana18/Local-Community-Event-Portal)
+**Repository:** [github.com/AChandana18/Local-Community-Event-Portal](https://github.com/AChandana18/Local-Community-Event-Portal-HTML-)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
@@ -17,7 +17,7 @@ A single-page community events website built with **HTML5**, **CSS**, and **Java
 Open `index.html` in your browser (Chrome recommended).
 
 **GitHub Pages (optional):** Enable in repo **Settings** → **Pages** → Source: `main` branch → Save.  
-Live site: [https://achandana18.github.io/Local-Community-Event-Portal/](https://achandana18.github.io/Local-Community-Event-Portal/)
+Live site: [https://achandana18.github.io/Local-Community-Event-Portal/](https://github.com/AChandana18/Local-Community-Event-Portal-HTML-)
 
 ---
 
@@ -54,8 +54,8 @@ Local-Community-Event-Portal/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/AChandana18/Local-Community-Event-Portal.git
-   cd Local-Community-Event-Portal
+   git clone https://github.com/AChandana18/Local-Community-Event-Portal-HTML-.git
+   cd Local-Community-Event-Portal-HTML-
    ```
 2. Open `index.html` in **Google Chrome** (double-click or drag into the browser).
 3. Open **DevTools** (F12) → **Console** to view debug logs.
@@ -116,7 +116,7 @@ Geolocation works best on **HTTPS** or **localhost**. On `file://`, some browser
 
 **A.Chandana**  
 - GitHub: [@AChandana18](https://github.com/AChandana18)
-- Project: [Local-Community-Event-Portal](https://github.com/AChandana18/Local-Community-Event-Portal)
+- Project: [Local-Community-Event-Portal](https://github.com/AChandana18/Local-Community-Event-Portal-HTML-)
 
 ---
 
