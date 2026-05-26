@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<!-- =============================================================================
+     HTML5 EXERCISES – Local Community Event Portal
+     Project Theme: Browser-based portal for event registration, locations, services
+     Open in Chrome → F12 DevTools → Elements (structure) | Console (logs) | Sources (breakpoints)
+     ============================================================================= -->
+
+<!-- TASK 1: HTML5 Base Template – semantic document, charset, lang, section labels -->
+<html lang="en">
+<head>
+  <!-- TASK 1: Character encoding for cross-browser compatibility -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Community Event Portal</title>
+
+  <style>
+    /* ---------- Global layout ---------- */
+    :root {
+      --primary: #1e6fd9;
+      --secondary: #ff6b35;
+      --accent: #2ecc71;
+      --dark: #1a1a2e;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background: linear-gradient(135deg, #e8f4fc, #fff5eb, #e8fce8);
+      min-height: 100vh;
+    }
+
+    /* TASK 3: Welcome banner – blue background via internal CSS on #welcomeBanner */
+    #welcomeBanner {
+      background: linear-gradient(120deg, #1565c0, #1e88e5, #42a5f5);
+      color: #fff;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    #welcomeBanner h1 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      margin-bottom: 0.5rem;
+    }
+
+    /* TASK 3: .highlight class for visual emphasis (id vs class practice) */
+    .highlight {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* TASK 2: Navigation bar styling */
+    nav {
+      background: var(--dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.75rem 1rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    nav a:hover { background: var(--secondary); }
+
+    /* TASK 1: Main content area */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 0.5rem;
+    }
+
+    /* TASK 4: Gallery images – borders via .event-img class */
+    .gallery-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 12px;
+      margin-top: 1rem;
+    }
+
+    .gallery-table td {
+      text-align: center;
+      vertical-align: top;
+      width: 33.33%;
+    }
+
+    .event-img {
+      width: 100%;
+      max-width: 280px;
+      height: 160px;
+      object-fit: cover;
+      border: 4px solid var(--primary);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .event-img.enlarged {
+      transform: scale(1.15);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 10;
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* TASK 5: Registration form CSS styling */
+    .registration-form {
+      display: grid;
+      gap: 1rem;
+      max-width: 520px;
+    }
+
+    .registration-form label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .registration-form input,
+    .registration-form select,
+    .registration-form textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .registration-form input:focus,
+    .registration-form select:focus,
+    .registration-form textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .registration-form input.invalid { border-color: #e53935; background: #ffebee; }
+    .registration-form input.valid { border-color: var(--accent); }
+
+    .fee-display {
+      padding: 0.75rem;
+      background: #e3f2fd;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .char-count { font-size: 0.85rem; color: #666; }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    button {
+      padding: 0.7rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button[type="submit"] { background: var(--secondary); color: #fff; }
+    .btn-secondary { background: #78909c; color: #fff; }
+    .btn-geo { background: var(--accent); color: #fff; }
+
+    /* TASK 5: <output> confirmation display */
+    #formOutput {
+      display: block;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #e8f5e9;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      font-weight: 600;
+      min-height: 2.5rem;
+    }
+
+    #formOutput:empty { display: none; }
+
+    /* TASK 7: Promo video styling */
+    .video-wrap video {
+      width: 100%;
+      max-width: 640px;
+      border-radius: 8px;
+      border: 3px solid var(--primary);
+      margin-top: 0.5rem;
+    }
+
+    #videoStatus {
+      margin-top: 0.5rem;
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    #geoResult {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #fff3e0;
+      border-radius: 8px;
+      border-left: 4px solid var(--secondary);
+    }
+
+    /* TASK 1: Footer styling */
+    footer {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    footer a { color: #81d4fa; }
+
+    @media (max-width: 768px) {
+      .gallery-table, .gallery-table tbody, .gallery-table tr { display: block; }
+      .gallery-table td { display: block; width: 100%; margin-bottom: 1.5rem; }
+      .event-img { max-width: 100%; height: 200px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========================================================================
+       TASK 3: Welcome Message with Styling and ID/Class
+       - div#welcomeBanner (unique ID) + internal CSS blue background
+       - inline styles on span for special offer
+       - .highlight class on selected text
+       ======================================================================== -->
+  <div id="welcomeBanner">
+    <h1>Local Community Event Portal</h1>
+    <p>
+      Welcome back, resident! Browse events and register in minutes.
+      <!-- TASK 3: Inline style – red, bold special offer (block vs inline practice) -->
+      <span style="color: red; font-weight: bold;">Special offer: 20% off early registration!</span>
+      Join our <span class="highlight">vibrant local community</span> today.
+    </p>
+  </div>
+  <!-- ========================================================================
+       TASK 2: Navigation and Linking
+       - <nav> with internal section links (#home, #events, #contact)
+       - External help document opens in new tab (target="_blank")
+       ======================================================================== -->
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="help.html" target="_blank">Help</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========================================================================
+       TASK 1: Main – primary page content (semantic HTML5)
+       Inspect in Chrome DevTools → Elements tab to view structure
+       ======================================================================== -->
+  <main>
+    <!-- TASK 2: Section ID matches nav href="#home" -->
+    <section id="home">
+      <h2>Home</h2>
+      <p>
+        Your city council portal for workshops, festivals, and community meetups.
+        Use the sections below to explore events and register.
+      </p>
+      <!-- ==================================================================
+           TASK 7: Video Invite with Media Events
+           - <video> with source, controls
+           - oncanplay → "Video ready to play"
+           - onbeforeunload handled in JavaScript (Task 7)
+           ================================================================== -->
+      <div class="video-wrap">
+        <h3>Event Promo Video</h3>
+        <video
+          id="promoVideo"
+          controls
+          width="640"
+          poster="images/video-poster.jpg"
+          oncanplay="handleVideoCanPlay()">
+          <!-- Local community festival promo (works offline, no external CDN) -->
+          <source src="video/event-promo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <p id="videoStatus" role="status"></p>
+      </div>
+    </section>
+    <!-- TASK 2: Section ID matches nav href="#events" -->
+    <section id="events">
+      <h2>Community Events Gallery</h2>
+      <p>Double-click any image to enlarge (Task 6 – ondblclick).</p>
+      <!-- ================================================================
+           TASK 4: Image Gallery for Community Events
+           - <table> 2 rows × 3 columns
+           - <img> with alt, title, class borders
+           - <figcaption> captions for each event
+           ================================================================ -->
+      <table class="gallery-table">
+        <tbody>
+          <tr>
+            <td>
+              <figure>
+                <img
+                  class="event-img"
+                  src="images/farmers-market.jpg"
+                  alt="Farmers market with fresh local produce"
+                  title="Farmers Market – Every Saturday"
+                  ondblclick="toggleImageSize(this)">
+                <figcaption>Farmers Market</figcaption>
+              </figure>
+            </td>
+            <td>
+              <figure>
+                <img
+                  class="event-img"
+                  src="images/summer-music-fest.jpg"
+                  alt="Outdoor live music concert in the park"
+                  title="Summer Music Fest – July 15"
+                  ondblclick="toggleImageSize(this)">
+                <figcaption>Summer Music Fest</figcaption>
+              </figure>
+            </td>
+            <td>
+              <figure>
+                <img
+                  class="event-img"
+                  src="images/art-workshop.jpg"
+                  alt="Community art and craft workshop"
+                  title="Art Workshop – August 3"
+                  ondblclick="toggleImageSize(this)">
+                <figcaption>Art Workshop</figcaption>
+              </figure>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <figure>
+                <img
+                  class="event-img"
+                  src="images/park-yoga.jpg"
+                  alt="Morning yoga session in the park"
+                  title="Park Yoga – Weekly Sessions"
+                  ondblclick="toggleImageSize(this)">
+                <figcaption>Park Yoga</figcaption>
+              </figure>
+            </td>
+            <td>
+              <figure>
+                <img
+                  class="event-img"
+                  src="images/food-festival.jpg"
+                  alt="International food festival stalls"
+                  title="Food Festival – September 20"
+                  ondblclick="toggleImageSize(this)">
+                <figcaption>Food Festival</figcaption>
+              </figure>
+            </td>
+            <td>
+              <figure>
+                <img
+                  class="event-img"
+                  src="images/story-hour.jpg"
+                  alt="Children at library story hour"
+                  title="Story Hour – Every Wednesday"
+                  ondblclick="toggleImageSize(this)">
+                <figcaption>Story Hour</figcaption>
+              </figure>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- ================================================================
+           TASK 9: Geolocation for Event Mapping
+           - Button triggers getCurrentPosition
+           - Displays coordinates; handles denial & timeout; high accuracy
+           ================================================================ -->
+      <div style="margin-top: 2rem;">
+        <button type="button" class="btn-geo" onclick="findNearbyEvents()">
+          Find Nearby Events
+        </button>
+        <div id="geoResult" hidden></div>
+      </div>
+    </section>
+    <!-- TASK 2: Section ID matches nav href="#contact" -->
+    <section id="contact">
+      <h2>Event Registration</h2>
+      <p>Register for upcoming community events below.</p>
+      <!-- ================================================================
+           TASK 5: Event Registration Form
+           - name (text), email (email), date (date), event type (select), message (textarea)
+           - placeholder, required, autofocus
+           - <output> for confirmation after submit
+           - CSS styled via .registration-form
+           ================================================================ -->
+      <form
+        id="registrationForm"
+        class="registration-form"
+        onsubmit="return handleFormSubmit(event)">
+        <div>
+          <label for="regName">Full Name</label>
+          <input
+            type="text"
+            id="regName"
+            name="name"
+            required
+            placeholder="Enter your full name"
+            autofocus>
+        </div>
+        <div>
+          <label for="regEmail">Email</label>
+          <input
+            type="email"
+            id="regEmail"
+            name="email"
+            required
+            placeholder="you@example.com">
+        </div>
+        <!-- TASK 6: Phone field – validated on onblur -->
+        <div>
+          <label for="regPhone">Phone</label>
+          <input
+            type="tel"
+            id="regPhone"
+            name="phone"
+            placeholder="10-digit phone number"
+            onblur="validatePhone(this)">
+        </div>
+        <div>
+          <label for="regDate">Event Date</label>
+          <input type="date" id="regDate" name="date" required>
+        </div>
+        <!-- TASK 6: onchange displays event fee | TASK 8: value saved to localStorage -->
+        <div>
+          <label for="eventType">Event Type</label>
+          <select
+            id="eventType"
+            name="eventType"
+            required
+            onchange="displayEventFee(this)">
+            <option value="">-- Select an event --</option>
+            <option value="workshop">Workshop ($25)</option>
+            <option value="festival">Festival ($15)</option>
+            <option value="meetup">Meetup (Free)</option>
+            <option value="concert">Concert ($40)</option>
+            <option value="sports">Sports Day ($10)</option>
+          </select>
+        </div>
+        <p id="feeDisplay" class="fee-display">Select an event type to see the fee.</p>
+        <!-- TASK 6: Feedback textarea – onkeyup counts characters -->
+        <div>
+          <label for="regMessage">Feedback / Message</label>
+          <textarea
+            id="regMessage"
+            name="message"
+            rows="4"
+            placeholder="Share feedback or special requests..."
+            maxlength="300"
+            onkeyup="countCharacters(this)"></textarea>
+          <p id="charCount" class="char-count">0 / 300 characters</p>
+        </div>
+        <div class="form-actions">
+          <!-- TASK 6: onclick confirmation before submit -->
+          <button type="submit" onclick="return confirmSubmit(event)">
+            Register Now
+          </button>
+          <!-- TASK 8: Clear localStorage and sessionStorage -->
+          <button type="button" class="btn-secondary" onclick="clearAllStorage()">
+            Clear Preferences
+          </button>
+        </div>
+        <!-- TASK 5: Confirmation message displayed in <output> -->
+        <output id="formOutput" for="registrationForm"></output>
+      </form>
+    </section>
+  </main>
+  <!-- End TASK 1: Main -->
+  <!-- ========================================================================
+       TASK 1: Footer – site information and links
+       ======================================================================== -->
+  <footer>
+    <p>&copy; 2026 Local Community Event Portal | City Council Services</p>
+    <p>Need help? <a href="help.html" target="_blank">Open Help Guide</a></p>
+  </footer>
+  <!-- ========================================================================
+       TASK 6–10: JavaScript – event handling, storage, geolocation, debugging
+       TASK 10: Use Chrome DevTools → Console (logs) | Sources (breakpoints)
+       ======================================================================== -->
+  <script>
+    /* =========================================================================
+       TASK 10: Debugging with Chrome DevTools
+       - Open Console (F12) to view console.log output from this script
+       - Open Sources tab → set breakpoints on functions below → reload page
+       - Use Elements tab → Inspect Element → edit CSS live to fix layout
+       ========================================================================= */
+    console.log("[Task 10] Portal script loaded – check Console for debug logs");
+    /* --- Shared data --- */
+    const EVENT_FEES = {
+      workshop: 25,
+      festival: 15,
+      meetup: 0,
+      concert: 40,
+      sports: 10
+    };
+    const STORAGE_KEY = "preferredEventType"; /* TASK 8: localStorage key */
+    let formStarted = false;
+    let formSubmitted = false;
+    /* TASK 1 & 10: Initialize on DOM ready */
+    document.addEventListener("DOMContentLoaded", function () {
+      console.log("[Task 10] DOMContentLoaded – inspect <main>, <nav>, <footer> in Elements");
+      const form = document.getElementById("registrationForm");
+      const eventSelect = document.getElementById("eventType");
+      form.addEventListener("input", function () {
+        formStarted = true;
+        console.log("[Task 7] Form started – beforeunload warning enabled if user leaves");
+      });
+      /* TASK 8: Restore saved event type on page reload */
+      restoreEventPreference(eventSelect);
+      /* TASK 7: Warn user leaving with unfinished form */
+      window.addEventListener("beforeunload", handleBeforeUnload);
+    });
+    /* =========================================================================
+       TASK 7: Video – oncanplay media event
+       ========================================================================= */
+    function handleVideoCanPlay() {
+      document.getElementById("videoStatus").textContent = "Video ready to play";
+      console.log("[Task 7] oncanplay fired: Video ready to play");
+    }
+    /* =========================================================================
+       TASK 7: onbeforeunload – warn if registration form is unfinished
+       ========================================================================= */
+    function handleBeforeUnload(event) {
+      if (formStarted && !formSubmitted) {
+        const msg = "You have an unfinished registration. Leave this page?";
+        console.log("[Task 7] onbeforeunload: showing leave warning");
+        event.preventDefault();
+        event.returnValue = msg;
+        return msg;
+      }
+    }
+    /* =========================================================================
+       TASK 6: Event Feedback – onblur phone validation
+       ========================================================================= */
+    function validatePhone(input) {
+      const pattern = /^\d{10}$/;
+      const digits = input.value.replace(/\D/g, "");
+      if (input.value.trim() === "") {
+        input.classList.remove("valid", "invalid");
+        console.log("[Task 6] onblur: phone empty (optional)");
+        return true;
+      }
+      if (pattern.test(digits)) {
+        input.classList.add("valid");
+        input.classList.remove("invalid");
+        input.value = digits;
+        console.log("[Task 6] onblur: valid phone", digits);
+        return true;
+      }
+      input.classList.add("invalid");
+      input.classList.remove("valid");
+      console.log("[Task 6] onblur: invalid phone", input.value);
+      alert("Enter a valid 10-digit phone number.");
+      return false;
+    }
+    /* =========================================================================
+       TASK 6: onchange – display selected event fee in dropdown
+       TASK 8: Save selection to localStorage
+       ========================================================================= */
+    function displayEventFee(selectEl) {
+      const value = selectEl.value;
+      const feeEl = document.getElementById("feeDisplay");
+      if (!value) {
+        feeEl.textContent = "Select an event type to see the fee.";
+        return;
+      }
+      const fee = EVENT_FEES[value];
+      feeEl.textContent = "Registration fee: $" + fee + (fee === 0 ? " (Free!)" : "");
+      console.log("[Task 6] onchange: event fee for", value, "= $" + fee);
+      try {
+        localStorage.setItem(STORAGE_KEY, value);
+        console.log("[Task 8] localStorage saved:", value);
+      } catch (e) {
+        console.error("[Task 8] localStorage error:", e);
+      }
+    }
+    /* =========================================================================
+       TASK 8: Retrieve event type from localStorage and pre-select on reload
+       ========================================================================= */
+    function restoreEventPreference(selectEl) {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && selectEl.querySelector('option[value="' + saved + '"]')) {
+          selectEl.value = saved;
+          displayEventFee(selectEl);
+          console.log("[Task 8] localStorage restored:", saved);
+        }
+      } catch (e) {
+        console.error("[Task 8] localStorage read error:", e);
+      }
+    }
+    /* =========================================================================
+       TASK 8: Clear Preferences – clear localStorage and sessionStorage
+       ========================================================================= */
+    function clearAllStorage() {
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.clear();
+      document.getElementById("eventType").value = "";
+      document.getElementById("feeDisplay").textContent = "Select an event type to see the fee.";
+      console.log("[Task 8] Cleared localStorage and sessionStorage");
+      alert("Preferences cleared.");
+    }
+    /* =========================================================================
+       TASK 6: onclick – submit button confirmation dialog
+       ========================================================================= */
+    function confirmSubmit(event) {
+      const ok = confirm("Submit your event registration?");
+      console.log("[Task 6] onclick confirm:", ok);
+      if (!ok) {
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
+    /* =========================================================================
+       TASK 5 & 6: Form submit – show confirmation in <output>
+       ========================================================================= */
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const phone = document.getElementById("regPhone");
+      if (phone.value.trim() && !validatePhone(phone)) return false;
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const date = document.getElementById("regDate").value;
+      const sel = document.getElementById("eventType");
+      const label = sel.options[sel.selectedIndex].text;
+      const fee = EVENT_FEES[sel.value] ?? 0;
+      formSubmitted = true;
+      formStarted = false;
+      document.getElementById("formOutput").value =
+        "Thank you, " + name + "! Registered for " + label + " on " + date +
+        ". Confirmation sent to " + email + ". Fee: $" + fee + ".";
+
+      console.log("[Task 5] Registration confirmed:", { name, email, date, label, fee });
+      return false;
+    }
+    /* =========================================================================
+       TASK 6: onkeyup – count characters in feedback textarea
+       ========================================================================= */
+    function countCharacters(textarea) {
+      const len = textarea.value.length;
+      const max = textarea.getAttribute("maxlength") || 300;
+      document.getElementById("charCount").textContent = len + " / " + max + " characters";
+      console.log("[Task 6] onkeyup: character count =", len);
+    }
+    /* =========================================================================
+       TASK 6: ondblclick – enlarge gallery image
+       ========================================================================= */
+    function toggleImageSize(img) {
+      img.classList.toggle("enlarged");
+      console.log("[Task 6] ondblclick: image", img.alt, img.classList.contains("enlarged") ? "enlarged" : "normal");
+    }
+    /* =========================================================================
+       TASK 9: Geolocation – getCurrentPosition with error handling
+       Options: enableHighAccuracy true, timeout, maximumAge
+       ========================================================================= */
+    function findNearbyEvents() {
+      const box = document.getElementById("geoResult");
+      box.hidden = false;
+      box.textContent = "Locating… allow location access when prompted.";
+
+      console.log("[Task 9] Requesting geolocation (high accuracy)");
+
+      if (!navigator.geolocation) {
+        box.textContent = "Geolocation not supported.";
+        console.error("[Task 9] Geolocation API unavailable");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const acc = pos.coords.accuracy;
+          box.innerHTML =
+            "<strong>Your location</strong><br>Latitude: " + lat.toFixed(6) +
+            "<br>Longitude: " + lng.toFixed(6) +
+            "<br>Accuracy: ±" + Math.round(acc) + " m";
+          /* TASK 10: Set breakpoint on next line in Sources tab to inspect pos */
+          console.log("[Task 9] Success:", { lat, lng, accuracy: acc });
+        },
+        function (err) {
+          let msg = "Could not get location.";
+          if (err.code === err.PERMISSION_DENIED) {
+            msg = "Permission denied. Enable location in browser settings.";
+            console.warn("[Task 9] PERMISSION_DENIED");
+          } else if (err.code === err.POSITION_UNAVAILABLE) {
+            msg = "Position unavailable.";
+            console.warn("[Task 9] POSITION_UNAVAILABLE");
+          } else if (err.code === err.TIMEOUT) {
+            msg = "Request timed out. Try again.";
+            console.warn("[Task 9] TIMEOUT");
+          }
+          box.textContent = msg;
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+  </script>
+</body>
+</html>
